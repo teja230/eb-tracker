@@ -28,16 +28,15 @@ export type HistoricalBulletinRow = {
   eb3_dof_status?: CutoffStatus;
 };
 
-// November 2026 Visa Bulletin data (most recent)
-// November holds EB-1 and EB-2 India while advancing EB-3 India FAD to
-// January 22, 2014; all India Dates for Filing remain unchanged.
+// December 2026 Visa Bulletin data (most recent)
+// December holds all India employment-based cutoffs at their November levels.
 export const CURRENT_BULLETIN: {
   month: string;
   eb1: CurrentBulletinCategory;
   eb2: CurrentBulletinCategory;
   eb3: CurrentBulletinCategory;
 } = {
-  month: "November 2026",
+  month: "December 2026",
   eb1: { fad: "2023-02-01", dof: "2024-07-01" },
   eb2: { fad: "2013-11-01", dof: "2015-01-15" },
   eb3: { fad: "2014-01-22", dof: "2015-01-15" },
@@ -45,11 +44,11 @@ export const CURRENT_BULLETIN: {
 
 export const DATA_FRESHNESS = {
   modelVersion: "v9",
-  lastVerified: "October 26, 2026",
-  currentBulletinPublished: "October 22, 2026",
-  nextExpectedUpdate: "mid-November 2026",
+  lastVerified: "November 27, 2026",
+  currentBulletinPublished: "November 27, 2026",
+  nextExpectedUpdate: "mid-December 2026",
   adjustmentChartNote:
-    "Verify USCIS chart selection before filing I-485; the November DOS bulletin provides the published Final Action and Dates for Filing cutoffs. Forecast receipt lag is calibrated to USCIS FY2026 Q3 I-485 performance.",
+    "Verify USCIS chart selection before filing I-485; the December DOS bulletin provides the published Final Action and Dates for Filing cutoffs. Forecast receipt lag is calibrated to USCIS FY2026 Q3 I-485 performance.",
 };
 
 // USCIS FY2026 Q3 I-485 performance data (Apr–Jun 2026). This is a national
@@ -189,7 +188,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb1.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb1.dofStatus ?? "available",
     notes:
-      "The August 2026 inventory reports 19,261 EB-1 India I-485s, including 11,805 in PD-2023. November holds the October FAD at Feb 1, 2023 as FY2027 numbers remain available.",
+      "The August 2026 inventory reports 19,261 EB-1 India I-485s, including 11,805 in PD-2023. December holds the EB-1 India FAD at Feb 1, 2023.",
   },
   EB2: {
     label: "EB-2",
@@ -209,7 +208,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb2.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb2.dofStatus ?? "available",
     notes:
-      "EB-2 India held at a Nov 1, 2013 Final Action Date and Jan 15, 2015 Dates for Filing cutoff in November; the October FY2027 reset remains the current availability anchor.",
+      "EB-2 India holds at a Nov 1, 2013 Final Action Date and Jan 15, 2015 Dates for Filing cutoff in December; the October FY2027 reset remains the current availability anchor.",
   },
   EB3: {
     label: "EB-3",
@@ -229,7 +228,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb3.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb3.dofStatus ?? "available",
     notes:
-      "The August 2026 inventory discloses at least 15,843 EB-3 India I-485s, including 13,240 in PD-2014. November advances FAD three weeks to Jan 22, 2014 while DoF remains Jan 15, 2015.",
+      "The August 2026 inventory discloses at least 15,843 EB-3 India I-485s, including 13,240 in PD-2014. December holds the EB-3 India FAD at Jan 22, 2014 and DoF at Jan 15, 2015.",
   },
 };
 
@@ -273,9 +272,18 @@ export const SCENARIOS = {
 };
 
 // Forecast-model history (most recent first)
-// ALL values verified against official travel.state.gov bulletins (Oct 2022 – November 2026)
+// ALL values verified against official travel.state.gov bulletins (Oct 2022 – December 2026)
 // EB-1 India "C" (Current) in Oct–Dec 2022 represented using bulletin month date.
 export const HISTORICAL_BULLETINS: HistoricalBulletinRow[] = [
+  {
+    month: "December 2026",
+    eb1_fad: "2023-02-01",
+    eb1_dof: "2024-07-01",
+    eb2_fad: "2013-11-01",
+    eb2_dof: "2015-01-15",
+    eb3_fad: "2014-01-22",
+    eb3_dof: "2015-01-15",
+  },
   {
     month: "November 2026",
     eb1_fad: "2023-02-01",

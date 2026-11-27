@@ -10,7 +10,7 @@ import type { HistoricalBulletinRow } from "@/data/trackerData";
 
 const rows: HistoricalBulletinRow[] = [
   {
-    month: "November 2026",
+    month: "December 2026",
     eb1_fad: "2023-02-01",
     eb1_dof: "2024-07-01",
     eb2_fad: "2013-11-01",
@@ -19,7 +19,7 @@ const rows: HistoricalBulletinRow[] = [
     eb3_dof: "2015-01-15",
   },
   {
-    month: "October 2026",
+    month: "November 2026",
     eb1_fad: "2023-02-01",
     eb1_dof: "2024-07-01",
     eb2_fad: "2013-11-01",
@@ -72,7 +72,7 @@ describe("BulletinBriefing", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Held at Nov 1, 2013")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /read the official november 2026 bulletin/i })
+      screen.getByRole("link", { name: /read the official december 2026 bulletin/i })
     ).toHaveAttribute("href", "https://example.com/bulletin");
   });
 });
