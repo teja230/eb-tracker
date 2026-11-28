@@ -121,6 +121,7 @@ export default function Home() {
     isRecentHistoryWindow,
     overviewAssumptionSummary,
     overviewProjection,
+    forecastDeltas,
     operationalGcLagMonths,
     pendingInventoryTotal,
     projections,
@@ -724,6 +725,7 @@ export default function Home() {
                 toggleDofFY={toggleDofFY}
                 toggleFadFY={toggleFadFY}
                 trackerSourceLinks={trackerSourceLinks}
+                forecastDeltas={forecastDeltas}
               />
             </ErrorBoundary>
           )}

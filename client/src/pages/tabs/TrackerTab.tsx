@@ -18,7 +18,7 @@ import {
 import { bulletinUrl, type TrackerCategory } from "@/pages/homeShared";
 import type { UseForecastDataResult } from "@/hooks/useForecastData";
 
-type TrackerTabProps = Pick<UseForecastDataResult, "trackerSourceLinks"> & {
+type TrackerTabProps = Pick<UseForecastDataResult, "trackerSourceLinks" | "forecastDeltas"> & {
   cat: TrackerCategory;
   dofStarRowRef: RefObject<HTMLTableRowElement | null>;
   expandedDofFYs: Set<string>;
@@ -45,6 +45,7 @@ export function TrackerTab({
   toggleDofFY,
   toggleFadFY,
   trackerSourceLinks,
+  forecastDeltas,
 }: TrackerTabProps) {
   return (
     <div className="space-y-6">
@@ -65,6 +66,7 @@ export function TrackerTab({
         category={selectedCategory}
         categoryLabel={cat.label}
         rows={HISTORICAL_BULLETINS}
+        forecastDeltas={forecastDeltas}
       />
 
       <BulletinTable

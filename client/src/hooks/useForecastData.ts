@@ -101,6 +101,11 @@ export type UseForecastDataResult = {
   projections: Record<string, ForecastProjection>;
   backtestResult: BacktestSummary;
   overviewProjection: ForecastProjection;
+  forecastDeltas: {
+    fadMonths: number;
+    dofMonths: number;
+    gcMonths: number;
+  } | null;
   gapMonths: number;
   overviewAssumptionSummary: string;
   fullHistoricalChartData: HistoricalChartPoint[];
@@ -388,6 +393,59 @@ export function useForecastData({
   ]);
 
   const overviewProjection = projections.optimistic;
+  const forecastDeltas = useMemo(() => {
+    const previousRow = HISTORICAL_BULLETINS[1];
+    const currentProjection = projections.base;
+    if (!previousRow || !currentProjection) return null;
+
+    const { fadKey: previousFadKey, dofKey: previousDofKey } =
+      historicalCategoryKeys(selectedCategory);
+    const previousBulletins = categoryBulletins.slice(0, -1);
+    if (previousBulletins.length === 0) return null;
+
+    const previousProjection = forecastScenario({
+      context: createForecastContext({
+        bulletins: previousBulletins,
+        demand: demandInputs,
+      }),
+      today: TODAY,
+      currentFad: previousRow[previousFadKey],
+      currentDof: previousRow[previousDofKey],
+      currentFadUnavailable:
+        rowCutoffStatus(previousRow, selectedCategory, "fad") === "unavailable",
+      currentUnavailabilityHoldMonths: fiscalYearRecoveryHoldMonths(
+        (parseBulletinMonth(previousRow.month).getMonth() + 1) % 12,
+        rowCutoffStatus(previousRow, selectedCategory, "fad") === "unavailable"
+      ),
+      targetDate,
+      baseFadRate: adjustedRates.base,
+      gcLagMonths: operationalGcLagMonths,
+      seasonalityStartMonth:
+        (parseBulletinMonth(previousRow.month).getMonth() + 1) % 12,
+      policy: forecastPolicies.base,
+      paths: 500,
+      maxMonths: 240,
+      seed: `${selectedCategory}:${targetDate}:prior-bulletin:${deferredSpillover}:${deferredBan}:${deferredWastage}`,
+    });
+
+    return {
+      fadMonths: currentProjection.fadMonths.p50 - previousProjection.fadMonths.p50,
+      dofMonths: currentProjection.dofMonths.p50 - previousProjection.dofMonths.p50,
+      gcMonths: currentProjection.gcMonths.p50 - previousProjection.gcMonths.p50,
+    };
+  }, [
+    adjustedRates.base,
+    categoryBulletins,
+    demandInputs,
+    deferredBan,
+    deferredSpillover,
+    deferredWastage,
+    forecastPolicies.base,
+    operationalGcLagMonths,
+    projections.base,
+    selectedCategory,
+    targetDate,
+  ]);
   const gapMonths = Math.max(
     0,
     Math.round(monthsBetween(cat.currentFAD, targetDate))
@@ -951,6 +1009,7 @@ export function useForecastData({
     projections,
     backtestResult,
     overviewProjection,
+    forecastDeltas,
     gapMonths,
     overviewAssumptionSummary,
     fullHistoricalChartData,
