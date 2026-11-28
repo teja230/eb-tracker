@@ -6,6 +6,7 @@ import {
   TrackerPaceSummary,
 } from "@/components/BulletinTrackerTables";
 import { BulletinBriefing } from "@/components/BulletinBriefing";
+import { BulletinComparisonPanel } from "@/components/BulletinComparisonPanel";
 import { DataFreshnessPanel } from "@/components/TrackerEnhancements";
 import {
   BULLETIN_TRACKER_HISTORY,
@@ -58,6 +59,12 @@ export function TrackerTab({
         categoryLabel={cat.label}
         rows={HISTORICAL_BULLETINS}
         bulletinUrl={bulletinUrl(CURRENT_BULLETIN.month)}
+      />
+
+      <BulletinComparisonPanel
+        category={selectedCategory}
+        categoryLabel={cat.label}
+        rows={HISTORICAL_BULLETINS}
       />
 
       <BulletinTable

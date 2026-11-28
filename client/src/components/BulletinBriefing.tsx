@@ -28,6 +28,24 @@ export type BulletinBriefItem = {
   tone: BriefTone;
 };
 
+function buildForecastExplanation(
+  current: HistoricalBulletinRow,
+  previous: HistoricalBulletinRow | undefined,
+  category: TrackerCategoryKey
+) {
+  if (!previous) return null;
+  const fadMovement = movementLabel(
+    previous[categoryDateKey(category, "fad")],
+    current[categoryDateKey(category, "fad")]
+  );
+  const dofMovement = movementLabel(
+    previous[categoryDateKey(category, "dof")],
+    current[categoryDateKey(category, "dof")]
+  );
+  if (fadMovement.type !== "stable" || dofMovement.type !== "stable") return null;
+  return "The bulletin month advanced, but both cutoffs held. The direct priority-date gap therefore did not change; forecast estimates can still move slightly because the simulator starts from a newer month and includes one more observed bulletin in its historical movement sample. This is a model recalculation, not evidence of cutoff advancement.";
+}
+
 function buildCutoffBrief(
   current: HistoricalBulletinRow,
   previous: HistoricalBulletinRow | undefined,
@@ -105,6 +123,7 @@ export function buildBulletinBriefing(
   return {
     currentMonth: current.month,
     previousMonth: previous?.month ?? null,
+    forecastExplanation: buildForecastExplanation(current, previous, category),
     items: [
       buildCutoffBrief(current, previous, category, "fad"),
       buildCutoffBrief(current, previous, category, "dof"),
@@ -187,6 +206,12 @@ export function BulletinBriefing({
             </div>
           ))}
         </div>
+        {briefing.forecastExplanation && (
+          <div className="mt-3 rounded-md border border-blue-200 bg-blue-50 px-3 py-3 text-xs leading-5 text-blue-950">
+            <p className="font-semibold text-blue-900">Why the forecast may still change</p>
+            <p className="mt-1">{briefing.forecastExplanation}</p>
+          </div>
+        )}
         <a
           href={bulletinUrl}
           target="_blank"
