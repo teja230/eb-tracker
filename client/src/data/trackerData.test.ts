@@ -50,11 +50,16 @@ function expectDofNotBeforeFad(history: HistoricalBulletinRow[]) {
 
 describe("tracker bulletin data", () => {
   it("records the latest USCIS I-485 performance calibration separately from India inventory", () => {
-    expect(I485_PERFORMANCE.period).toBe("FY2026 Q3 (Apr–Jun 2026)");
-    expect(I485_PERFORMANCE.received).toBe(97501);
-    expect(I485_PERFORMANCE.approved + I485_PERFORMANCE.denied).toBe(45236);
-    expect(I485_PERFORMANCE.pending).toBe(268408);
-    expect(I485_PERFORMANCE.derivedProcessingLagMonths).toBe(18);
+    expect(I485_PERFORMANCE.period).toBe(
+      "FY2026 Q4 (July 1, 2026 - September 30, 2026)"
+    );
+    expect(I485_PERFORMANCE.received).toBe(44961);
+    expect(I485_PERFORMANCE.approved).toBe(32709);
+    expect(I485_PERFORMANCE.denied).toBe(3909);
+    expect(I485_PERFORMANCE.approved + I485_PERFORMANCE.denied).toBe(36618);
+    expect(I485_PERFORMANCE.pending).toBe(274071);
+    expect(I485_PERFORMANCE.pendingToCompletedQuarters).toBe(7.485);
+    expect(I485_PERFORMANCE.derivedProcessingLagMonths).toBe(23);
     expect(
       TRACKER_SOURCE_LINKS.some(
         link => link.label === "USCIS I-485 Performance"
@@ -95,23 +100,26 @@ describe("tracker bulletin data", () => {
     });
   });
 
-  it("uses August inventory without assigning prior years or suppressed cells to exact year counts", () => {
-    expect(I485_INVENTORY.asOf).toBe("August 5, 2026");
-    expect(I485_INDIA_PENDING.EB1[2022]).toBe(3905);
-    expect(I485_INDIA_PENDING.EB1[2023]).toBe(11805);
-    expect(I485_INDIA_PENDING.EB2[2014]).toBe(20813);
-    expect(I485_INDIA_PENDING.EB2[2015]).toBe(999);
-    expect(I485_INDIA_PENDING.EB3[2014]).toBe(13240);
+  it("uses October inventory without assigning prior years or suppressed cells to exact year counts", () => {
+    expect(I485_INVENTORY.asOf).toBe("October 5, 2026");
+    expect(I485_INDIA_PENDING.EB1[2022]).toBe(3455);
+    expect(I485_INDIA_PENDING.EB1[2023]).toBe(11425);
+    expect(I485_INDIA_PENDING.EB2[2014]).toBe(20637);
+    expect(I485_INDIA_PENDING.EB2[2015]).toBe(998);
+    expect(I485_INDIA_PENDING.EB3[2014]).toBe(13209);
+    expect(I485_INDIA_PENDING.EB3[2015]).toBe(155);
     expect(I485_INVENTORY.categories.EB2.years[2012]).toEqual({
-      disclosed: 290,
-      suppressedCells: 1,
+      disclosed: 271,
+      suppressedCells: 2,
     });
     expect(I485_INDIA_PENDING.EB2[2006]).toBeUndefined();
     expect(I485_INDIA_PENDING.EB1[2016]).toBeUndefined();
     expect(I485_INVENTORY.categories.EB1.years["Prior Years"].disclosed).toBe(
-      1299
+      1487
     );
-    expect(I485_INVENTORY.categories.EB2.disclosedTotal).toBe(27736);
+    expect(I485_INVENTORY.categories.EB1.disclosedTotal).toBe(19140);
+    expect(I485_INVENTORY.categories.EB2.disclosedTotal).toBe(27253);
+    expect(I485_INVENTORY.categories.EB3.disclosedTotal).toBe(15180);
     for (const data of Object.values(I485_INVENTORY.categories)) {
       expect(
         Object.values(data.years).reduce((sum, year) => sum + year.disclosed, 0)

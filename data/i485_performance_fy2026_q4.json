@@ -1,0 +1,19 @@
+{
+  "source": "USCIS",
+  "report": "Application for Adjustment of Status (Form I-485) Quarterly Report",
+  "period": "FY2026 Q4 (July 1, 2026 - September 30, 2026)",
+  "published": "December 16, 2026",
+  "workbook": "i485_performance_data_fy2026_q4_v1.xlsx",
+  "sourceUrl": "https://www.uscis.gov/sites/default/files/document/data/i485_performance_data_fy2026_q4_v1.xlsx",
+  "sheet": "I485_by_State",
+  "range": "A7:J7",
+  "scope": "Employment-based applications received at service centers; national operational signal, not India priority-date inventory",
+  "received": 44961,
+  "approved": 32709,
+  "denied": 3909,
+  "pending": 274071,
+  "completed": 36618,
+  "pendingToCompletedQuarters": 7.485,
+  "derivedProcessingLagMonths": 23,
+  "derivedProcessingLagMethod": "ceil(pending / (approved + denied) * 3 months), used as a floor for modeled GC receipt lag"
+}

@@ -46,3 +46,12 @@
 - [x] Pass TypeScript, 87 unit tests, production build, and desktop/mobile visual checks.
 - [x] Remove the scheduled monitor at the user's request; future USCIS checks are on demand.
 - [ ] Deploy these local changes when requested.
+
+## USCIS I-485 refresh — December 21, 2026
+
+- [x] Verify the newest official USCIS India-specific I-485 inventory workbook and preserve its source metadata.
+- [x] Verify the newest official USCIS national I-485 quarterly performance workbook and extract employment-based totals.
+- [x] Replace active inventory and performance inputs while retaining prior releases for provenance.
+- [x] Update model-facing copy, source links, tests, and refresh documentation without confusing national performance with India demand.
+- [x] Run tests, TypeScript, production build, and preview checks; inspect forecast movement for plausibility.
+- [x] Save a checkpoint and synchronize the connected legacy GitHub mirror.

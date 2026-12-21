@@ -5,17 +5,18 @@ are retained in the generated JSON for review and future release comparisons.
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import openpyxl
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-inventory_file = "eb_inventory_august_2026_v1.0.xlsx"
+inventory_file = "eb_inventory_october_2026_v1.xlsx"
 workbook = openpyxl.load_workbook(DATA / inventory_file, data_only=True)
 inventory = {
-    "asOf": "August 5, 2026",
-    "published": "August 25, 2026",
-    "verified": "October 1, 2026",
+    "asOf": "October 5, 2026",
+    "published": "October 26, 2026",
+    "verified": "December 21, 2026",
     "sourceUrl": f"https://www.uscis.gov/sites/default/files/document/data/{inventory_file}",
     "workbook": inventory_file,
     "sha256": hashlib.sha256((DATA / inventory_file).read_bytes()).hexdigest(),
@@ -47,7 +48,44 @@ for category, sheet_name in [
         "suppressedCells": sum(v["suppressedCells"] for v in years.values()),
         "partialPriorityDateYears": [2023] if category == "EB1" else [2015],
     }
-(DATA / "i485_india_august_2026.json").write_text(json.dumps(inventory, indent=2) + "\n")
+(DATA / "i485_india_october_2026.json").write_text(json.dumps(inventory, indent=2) + "\n")
+
+performance_file = "i485_performance_data_fy2026_q4_v1.xlsx"
+performance_sheet = openpyxl.load_workbook(
+    DATA / performance_file, data_only=True
+)["I485_by_State"]
+performance_row_number, performance_row = next(
+    (i, row)
+    for i, row in enumerate(performance_sheet.values, 1)
+    if row[0] == "Total"
+)
+received, approved, denied, pending = performance_row[6:10]
+completed = approved + denied
+(DATA / "i485_performance_fy2026_q4.json").write_text(
+    json.dumps(
+        {
+            "source": "USCIS",
+            "report": "Application for Adjustment of Status (Form I-485) Quarterly Report",
+            "period": "FY2026 Q4 (July 1, 2026 - September 30, 2026)",
+            "published": "December 16, 2026",
+            "workbook": performance_file,
+            "sourceUrl": f"https://www.uscis.gov/sites/default/files/document/data/{performance_file}",
+            "sheet": "I485_by_State",
+            "range": f"A{performance_row_number}:J{performance_row_number}",
+            "scope": "Employment-based applications received at service centers; national operational signal, not India priority-date inventory",
+            "received": received,
+            "approved": approved,
+            "denied": denied,
+            "pending": pending,
+            "completed": completed,
+            "pendingToCompletedQuarters": round(pending / completed, 3),
+            "derivedProcessingLagMonths": math.ceil(pending / completed * 3),
+            "derivedProcessingLagMethod": "ceil(pending / (approved + denied) * 3 months), used as a floor for modeled GC receipt lag",
+        },
+        indent=2,
+    )
+    + "\n"
+)
 
 receipts = []
 for quarter, file_name, source_dir in [
@@ -91,4 +129,15 @@ for category, source_rows in [("eb1", [11]), ("eb2", [20]), ("eb3", [32, 33])]:
     }
 (DATA / "i140_india_fy2026_q3.json").write_text(json.dumps(approvals, indent=2) + "\n")
 print("Inventory:", {k: v["disclosedTotal"] for k, v in inventory["categories"].items()})
+print(
+    "I-485 performance:",
+    {
+        "period": "FY2026 Q4",
+        "received": received,
+        "approved": approved,
+        "denied": denied,
+        "pending": pending,
+        "derivedProcessingLagMonths": math.ceil(pending / completed * 3),
+    },
+)
 print("Receipts:", [{k: v for k, v in r.items() if k in ("period", "eb1", "eb2", "eb3", "ew3", "total")} for r in receipts])

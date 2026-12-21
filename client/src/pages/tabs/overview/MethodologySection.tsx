@@ -107,10 +107,10 @@ export function MethodologySection({
           </p>
           <p>
             <strong>Green card receipt lag:</strong> The model uses a minimum of{" "}
-            {I485_PERFORMANCE.derivedProcessingLagMonths} months from national
-            FY2026 Q3 pending workload divided by quarterly completions. This is
-            a workload assumption, not a measured India-specific processing
-            time.
+            {I485_PERFORMANCE.derivedProcessingLagMonths} months from the
+            national {I485_PERFORMANCE.period} pending workload divided by
+            quarterly completions. This is a workload assumption, not a measured
+            India-specific processing time.
           </p>
           <p>
             <strong>Seasonality and volatility:</strong> Derived from{" "}

@@ -1,0 +1,176 @@
+{
+  "asOf": "October 5, 2026",
+  "published": "October 26, 2026",
+  "verified": "December 21, 2026",
+  "sourceUrl": "https://www.uscis.gov/sites/default/files/document/data/eb_inventory_october_2026_v1.xlsx",
+  "workbook": "eb_inventory_october_2026_v1.xlsx",
+  "sha256": "1659ddff008aae04363bab443eebae377df8804badb22262851b36aefb2d5adc",
+  "method": "Sum monthly Available and Awaiting Availability rows for each preference. D is undisclosed, never zero. Disclosed counts are lower bounds where D occurs. Prior Years is kept separate from individual years. EW3 is excluded from EB3.",
+  "categories": {
+    "EB1": {
+      "sheet": "India (EB1 EW3 EB4 CRW EB5)",
+      "range": "E5:O28",
+      "years": {
+        "Prior Years": {
+          "disclosed": 1487,
+          "suppressedCells": 0
+        },
+        "2017": {
+          "disclosed": 597,
+          "suppressedCells": 0
+        },
+        "2018": {
+          "disclosed": 568,
+          "suppressedCells": 0
+        },
+        "2019": {
+          "disclosed": 505,
+          "suppressedCells": 0
+        },
+        "2020": {
+          "disclosed": 553,
+          "suppressedCells": 0
+        },
+        "2021": {
+          "disclosed": 534,
+          "suppressedCells": 0
+        },
+        "2022": {
+          "disclosed": 3455,
+          "suppressedCells": 0
+        },
+        "2023": {
+          "disclosed": 11425,
+          "suppressedCells": 0
+        },
+        "2024": {
+          "disclosed": 16,
+          "suppressedCells": 5
+        },
+        "2025": {
+          "disclosed": 0,
+          "suppressedCells": 0
+        },
+        "2026": {
+          "disclosed": 0,
+          "suppressedCells": 0
+        }
+      },
+      "disclosedTotal": 19140,
+      "suppressedCells": 5,
+      "partialPriorityDateYears": [
+        2023
+      ]
+    },
+    "EB2": {
+      "sheet": "India (EB2 EB3)",
+      "range": "E5:O28",
+      "years": {
+        "Prior Years": {
+          "disclosed": 11,
+          "suppressedCells": 10
+        },
+        "2006": {
+          "disclosed": 0,
+          "suppressedCells": 7
+        },
+        "2007": {
+          "disclosed": 0,
+          "suppressedCells": 5
+        },
+        "2008": {
+          "disclosed": 0,
+          "suppressedCells": 4
+        },
+        "2009": {
+          "disclosed": 0,
+          "suppressedCells": 7
+        },
+        "2010": {
+          "disclosed": 16,
+          "suppressedCells": 9
+        },
+        "2011": {
+          "disclosed": 69,
+          "suppressedCells": 7
+        },
+        "2012": {
+          "disclosed": 271,
+          "suppressedCells": 2
+        },
+        "2013": {
+          "disclosed": 5251,
+          "suppressedCells": 0
+        },
+        "2014": {
+          "disclosed": 20637,
+          "suppressedCells": 0
+        },
+        "2015": {
+          "disclosed": 998,
+          "suppressedCells": 0
+        }
+      },
+      "disclosedTotal": 27253,
+      "suppressedCells": 51,
+      "partialPriorityDateYears": [
+        2015
+      ]
+    },
+    "EB3": {
+      "sheet": "India (EB2 EB3)",
+      "range": "E29:O52",
+      "years": {
+        "Prior Years": {
+          "disclosed": 58,
+          "suppressedCells": 8
+        },
+        "2006": {
+          "disclosed": 0,
+          "suppressedCells": 8
+        },
+        "2007": {
+          "disclosed": 0,
+          "suppressedCells": 7
+        },
+        "2008": {
+          "disclosed": 0,
+          "suppressedCells": 10
+        },
+        "2009": {
+          "disclosed": 0,
+          "suppressedCells": 5
+        },
+        "2010": {
+          "disclosed": 0,
+          "suppressedCells": 7
+        },
+        "2011": {
+          "disclosed": 0,
+          "suppressedCells": 9
+        },
+        "2012": {
+          "disclosed": 74,
+          "suppressedCells": 7
+        },
+        "2013": {
+          "disclosed": 1684,
+          "suppressedCells": 0
+        },
+        "2014": {
+          "disclosed": 13209,
+          "suppressedCells": 0
+        },
+        "2015": {
+          "disclosed": 155,
+          "suppressedCells": 0
+        }
+      },
+      "disclosedTotal": 15180,
+      "suppressedCells": 61,
+      "partialPriorityDateYears": [
+        2015
+      ]
+    }
+  }
+}

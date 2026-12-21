@@ -1,6 +1,7 @@
-import inventory from "../../../data/i485_india_august_2026.json";
+import inventory from "../../../data/i485_india_october_2026.json";
 import quarterlyReceipts from "../../../data/i140_india_quarterly_receipts.json";
 import approvals from "../../../data/i140_india_fy2026_q3.json";
+import i485Performance from "../../../data/i485_performance_fy2026_q4.json";
 
 export type TrackerCategoryKey = "EB1" | "EB2" | "EB3";
 export type CutoffStatus = "available" | "unavailable";
@@ -44,28 +45,17 @@ export const CURRENT_BULLETIN: {
 
 export const DATA_FRESHNESS = {
   modelVersion: "v9",
-  lastVerified: "November 27, 2026",
+  lastVerified: "December 21, 2026",
   currentBulletinPublished: "November 27, 2026",
-  nextExpectedUpdate: "mid-December 2026",
+  nextExpectedUpdate: "next official USCIS or DOS release",
   adjustmentChartNote:
-    "Verify USCIS chart selection before filing I-485; the December DOS bulletin provides the published Final Action and Dates for Filing cutoffs. Forecast receipt lag is calibrated to USCIS FY2026 Q3 I-485 performance.",
+    "Verify USCIS chart selection before filing I-485; the December DOS bulletin provides the published Final Action and Dates for Filing cutoffs. Forecast receipt lag is calibrated to USCIS FY2026 Q4 I-485 performance.",
 };
 
-// USCIS FY2026 Q3 I-485 performance data (Apr–Jun 2026). This is a national
+// USCIS FY2026 Q4 I-485 performance data (Jul–Sep 2026). This is a national
 // service-center operations signal, not an India priority-date inventory. The
 // derived lag is used as a floor for the modeled receipt timeline.
-export const I485_PERFORMANCE = {
-  period: "FY2026 Q3 (Apr–Jun 2026)",
-  sourceUrl:
-    "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
-  received: 97501,
-  approved: 42076,
-  denied: 3160,
-  pending: 268408,
-  completed: 45236,
-  pendingToCompletedQuarters: 5.932,
-  derivedProcessingLagMonths: 18,
-} as const;
+export const I485_PERFORMANCE = i485Performance;
 
 // Quarterly petitions received, not applicants waiting by priority date.
 // EB3 includes skilled workers/professionals; EW3 is reported separately.
@@ -90,7 +80,7 @@ export const TRACKER_SOURCE_LINKS = [
     label: "USCIS Pending Inventory",
     href: I485_INVENTORY.sourceUrl,
     detail:
-      "August 5, 2026 India I-485 inventory by priority date; suppressed counts remain undisclosed and partially filed years need a demand proxy.",
+      "October 5, 2026 India I-485 inventory by priority date; suppressed counts remain undisclosed and partially filed years need a demand proxy.",
   },
   {
     label: "USCIS I-140 Data",
@@ -100,9 +90,9 @@ export const TRACKER_SOURCE_LINKS = [
   },
   {
     label: "USCIS I-485 Performance",
-    href: "https://www.uscis.gov/sites/default/files/document/data/i485_performance_data_fy2026_q3_v1.xlsx",
+    href: I485_PERFORMANCE.sourceUrl,
     detail:
-      "FY2026 Q3 national I-485 receipts, approvals, denials, and pending workload used to calibrate operational receipt lag.",
+      "FY2026 Q4 national I-485 receipts, approvals, denials, and pending workload used to calibrate operational receipt lag.",
   },
   {
     label: "USCIS I-140 Receipts",
@@ -116,8 +106,8 @@ export const TRACKER_SOURCE_LINKS = [
 //
 // Two data sources, used in a hybrid model:
 //
-// 1. I-485 Pending Inventory (USCIS, as of August 5, 2026)
-//    Source: eb_inventory_august_2026_v1.0.xlsx from uscis.gov
+// 1. I-485 Pending Inventory (USCIS, as of October 5, 2026)
+//    Source: eb_inventory_october_2026_v1.xlsx from uscis.gov
 //    Filed applications at each priority date year, including cases still being
 //    processed with available visas. Only available for PD years
 //    where applicants have been able to file (i.e., PD before the DoF cutoff).
@@ -188,7 +178,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb1.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb1.dofStatus ?? "available",
     notes:
-      "The August 2026 inventory reports 19,261 EB-1 India I-485s, including 11,805 in PD-2023. December holds the EB-1 India FAD at Feb 1, 2023.",
+      "The October 2026 inventory discloses at least 19,140 EB-1 India I-485s, including 11,425 in PD-2023; five cells remain suppressed. December holds the EB-1 India FAD at Feb 1, 2023.",
   },
   EB2: {
     label: "EB-2",
@@ -208,7 +198,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb2.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb2.dofStatus ?? "available",
     notes:
-      "EB-2 India holds at a Nov 1, 2013 Final Action Date and Jan 15, 2015 Dates for Filing cutoff in December; the October FY2027 reset remains the current availability anchor.",
+      "The October 2026 inventory discloses at least 27,253 EB-2 India I-485s, including 20,637 in PD-2014 and 998 in PD-2015; 51 cells remain suppressed. December holds the Nov 1, 2013 Final Action Date and Jan 15, 2015 Dates for Filing cutoff.",
   },
   EB3: {
     label: "EB-3",
@@ -228,7 +218,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb3.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb3.dofStatus ?? "available",
     notes:
-      "The August 2026 inventory discloses at least 15,843 EB-3 India I-485s, including 13,240 in PD-2014. December holds the EB-3 India FAD at Jan 22, 2014 and DoF at Jan 15, 2015.",
+      "The October 2026 inventory discloses at least 15,180 EB-3 India I-485s, including 13,209 in PD-2014 and 155 in PD-2015; 61 cells remain suppressed. December holds the EB-3 India FAD at Jan 22, 2014 and DoF at Jan 15, 2015.",
   },
 };
 

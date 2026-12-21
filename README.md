@@ -53,7 +53,7 @@ delta = baseRate × clamp(seasonality + residualSample, -2.25, 3.25) / √clamp(
 
 **Demand curve (hybrid model):**
 
-- **Primary**: USCIS I-485 Pending Inventory (August 5, 2026) — disclosed filed applications by PD year; suppressed counts remain unknown and prior-year aggregates stay separate.
+- **Primary**: USCIS I-485 Pending Inventory (October 5, 2026) — disclosed filed applications by PD year; suppressed counts remain unknown and prior-year aggregates stay separate.
 - **Fallback**: USCIS I-140 approved petitions by receipt fiscal year (FY2026 Q3) — scaled using the median overlap ratio. EB-2 includes NIW; EB-3 excludes EW3. Receipt fiscal year only approximates PD year.
 - **Partly filed years**: EB-1 PD-2023 and EB-2/EB-3 PD-2015 cannot calibrate full-year demand. They use the larger of filed inventory and the scaled full-year proxy.
 - **Receipt trends**: FY2026 Q1–Q3 India I-140 receipts appear beside bulletin history and in the methodology panel. Quarterly receipts provide context and are not added to the queue.
@@ -63,7 +63,7 @@ delta = baseRate × clamp(seasonality + residualSample, -2.25, 3.25) / √clamp(
 - **P10 / P50 / P90** quantile dates for DoF, FAD, and GC receipt
 - **Retrogression risk** — % of paths where at least one negative month occurred
 - **DoF** modeled independently of its own historical series (not FAD minus fixed offset)
-- **GC Receipt** = FAD + the larger of the category lag and the 18-month national FY2026 Q3 workload floor. This ratio is a modeling assumption, not an observed India processing time.
+- **GC Receipt** = FAD + the larger of the category lag and the 23-month national FY2026 Q4 workload floor. This ratio is a modeling assumption, not an observed India processing time.
 
 ### Scenario Rates (EB-2 India)
 
@@ -97,8 +97,9 @@ adjustedRate = baseRate × spilloverMultiplier × banMultiplier × wastageMultip
 | Source                                                                                                                                                                                                        | Usage                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | [U.S. Department of State Visa Bulletins](https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html)                                                                                      | Monthly FAD and DoF data (December 2026 is tracked)         |
-| [USCIS I-485 Pending Inventory (August 2026)](https://www.uscis.gov/sites/default/files/document/data/eb_inventory_august_2026_v1.0.xlsx)                                                             | Pending application counts by category and priority date |
+| [USCIS I-485 Pending Inventory (October 2026)](https://www.uscis.gov/sites/default/files/document/data/eb_inventory_october_2026_v1.xlsx)                                                             | Pending application counts by category and priority date |
 | [Cato Institute — GC Wastage Analysis](https://www.cato.org/blog/agencies-wasted-1/4-employment-green-cards-2021)                                                                                             | FY2021 wastage rates by category                         |
+| [USCIS I-485 Quarterly Report (FY2026 Q4)](https://www.uscis.gov/sites/default/files/document/data/i485_performance_data_fy2026_q4_v1.xlsx)                                                        | National employment-based receipt, completion, and pending workload signal |
 | [CLINIC v. Rubio Lawsuit](https://www.nilc.org/resources/questions-and-answers-about-the-75-country-visa-ban-lawsuit/)                                                                                        | Legal status of 75-country visa ban                      |
 | [VisaHQ — 75-Country Ban Spillover Analysis](https://www.visahq.com/news/2026-01-24/in/us-pause-on-immigrant-visas-for-75-countries-could-add-50000-employment-green-cards-big-win-for-indian-professionals/) | Estimated 50k–70k spillover range                        |
 | Capitol Immigration Law Group, AM22Tech, Manifest Law, Beyondborderglobal                                                                                                                                     | Scenario range research synthesis                        |
