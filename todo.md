@@ -55,3 +55,10 @@
 - [x] Update model-facing copy, source links, tests, and refresh documentation without confusing national performance with India demand.
 - [x] Run tests, TypeScript, production build, and preview checks; inspect forecast movement for plausibility.
 - [x] Save a checkpoint and synchronize the connected legacy GitHub mirror.
+
+## January 2027 Visa Bulletin update — December 22, 2026
+
+- [x] Verify the official January 2027 DOS bulletin and record India EB-1/EB-2/EB-3 FAD and DoF values.
+- [x] Archive December 2026 and update the current bulletin, freshness metadata, notes, and active copy.
+- [x] Validate contiguous history, cutoff ordering, forecast behavior, tests, TypeScript, build, and preview.
+- [x] Save a checkpoint and synchronize the connected legacy GitHub mirror.

@@ -495,7 +495,7 @@ export function generateResponse(
         `**${projDate(scenProj.fadDate, scenProj.horizon.fadP50Capped)}** (P50 median). ` +
         `For comparison — Optimistic: ${projDate(opt.fadDate, opt.horizon.fadP50Capped)}, ` +
         `Conservative: ${projDate(cons.fadDate, cons.horizon.fadP50Capped)}.\n\n` +
-        `December 2026 holds all India employment-based cutoffs at their November levels: EB-1 at Feb 1, 2023, EB-2 at Nov 1, 2013, and EB-3 at Jan 22, 2014.`;
+        `January 2027 advances all India employment-based Final Action Dates: EB-1 to Jun 1, 2023, EB-2 to Mar 1, 2014, and EB-3 to May 22, 2014. Dates for Filing remain Jul 1, 2024 for EB-1 and Jan 15, 2015 for EB-2 and EB-3.`;
       break;
     }
 
@@ -549,7 +549,7 @@ export function generateResponse(
       const retroRisk = Math.round(opt.retrogressionRisk * 100);
       text =
         `**Retrogression** means DOS sets the FAD *earlier* than the prior month — moving the cutoff backward, forcing applicants to wait again.\n\n` +
-        `The July–September 2026 bulletins showed EB-2 India as **unavailable**, but the October FY2027 reset restored a live Nov 1, 2013 FAD. December holds the EB-2 cutoff and the Jan 22, 2014 EB-3 FAD; the model retains the prior unavailability in historical risk analysis.\n\n` +
+        `The July–September 2026 bulletins showed EB-2 India as **unavailable**, but the October FY2027 reset restored a live cutoff. January advances the EB-2 FAD to Mar 1, 2014 and the EB-3 FAD to May 22, 2014; the model retains the prior unavailability in historical risk analysis.\n\n` +
         `Modeled risk (Optimistic scenario, most exposed): near-term risk **${nearRisk}%**, retro shock risk **${retroRisk}%**.` +
         (bt.predictions > 0
           ? ` Backtest 6-month FAD MAE: **${bt.mae.toFixed(1)} months** over ${bt.predictions} windows.`

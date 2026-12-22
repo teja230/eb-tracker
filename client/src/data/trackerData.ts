@@ -29,27 +29,26 @@ export type HistoricalBulletinRow = {
   eb3_dof_status?: CutoffStatus;
 };
 
-// December 2026 Visa Bulletin data (most recent)
-// December holds all India employment-based cutoffs at their November levels.
+// January 2027 Visa Bulletin data (most recent)
 export const CURRENT_BULLETIN: {
   month: string;
   eb1: CurrentBulletinCategory;
   eb2: CurrentBulletinCategory;
   eb3: CurrentBulletinCategory;
 } = {
-  month: "December 2026",
-  eb1: { fad: "2023-02-01", dof: "2024-07-01" },
-  eb2: { fad: "2013-11-01", dof: "2015-01-15" },
-  eb3: { fad: "2014-01-22", dof: "2015-01-15" },
+  month: "January 2027",
+  eb1: { fad: "2023-06-01", dof: "2024-07-01" },
+  eb2: { fad: "2014-03-01", dof: "2015-01-15" },
+  eb3: { fad: "2014-05-22", dof: "2015-01-15" },
 };
 
 export const DATA_FRESHNESS = {
   modelVersion: "v9",
-  lastVerified: "December 21, 2026",
-  currentBulletinPublished: "November 27, 2026",
+  lastVerified: "December 22, 2026",
+  currentBulletinPublished: "December 22, 2026",
   nextExpectedUpdate: "next official USCIS or DOS release",
   adjustmentChartNote:
-    "Verify USCIS chart selection before filing I-485; the December DOS bulletin provides the published Final Action and Dates for Filing cutoffs. Forecast receipt lag is calibrated to USCIS FY2026 Q4 I-485 performance.",
+    "Verify USCIS chart selection before filing I-485; the January DOS bulletin provides the published Final Action and Dates for Filing cutoffs. Forecast receipt lag is calibrated to USCIS FY2026 Q4 I-485 performance.",
 };
 
 // USCIS FY2026 Q4 I-485 performance data (Jul–Sep 2026). This is a national
@@ -178,7 +177,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb1.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb1.dofStatus ?? "available",
     notes:
-      "The October 2026 inventory discloses at least 19,140 EB-1 India I-485s, including 11,425 in PD-2023; five cells remain suppressed. December holds the EB-1 India FAD at Feb 1, 2023.",
+      "The October 2026 inventory discloses at least 19,140 EB-1 India I-485s, including 11,425 in PD-2023; five cells remain suppressed. January advances the EB-1 India FAD to Jun 1, 2023 while the DoF remains Jul 1, 2024.",
   },
   EB2: {
     label: "EB-2",
@@ -198,7 +197,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb2.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb2.dofStatus ?? "available",
     notes:
-      "The October 2026 inventory discloses at least 27,253 EB-2 India I-485s, including 20,637 in PD-2014 and 998 in PD-2015; 51 cells remain suppressed. December holds the Nov 1, 2013 Final Action Date and Jan 15, 2015 Dates for Filing cutoff.",
+      "The October 2026 inventory discloses at least 27,253 EB-2 India I-485s, including 20,637 in PD-2014 and 998 in PD-2015; 51 cells remain suppressed. January advances the EB-2 India FAD to Mar 1, 2014 while the DoF remains Jan 15, 2015.",
   },
   EB3: {
     label: "EB-3",
@@ -218,7 +217,7 @@ export const EB_CATEGORIES = {
     currentFADStatus: CURRENT_BULLETIN.eb3.fadStatus ?? "available",
     currentDoFStatus: CURRENT_BULLETIN.eb3.dofStatus ?? "available",
     notes:
-      "The October 2026 inventory discloses at least 15,180 EB-3 India I-485s, including 13,209 in PD-2014 and 155 in PD-2015; 61 cells remain suppressed. December holds the EB-3 India FAD at Jan 22, 2014 and DoF at Jan 15, 2015.",
+      "The October 2026 inventory discloses at least 15,180 EB-3 India I-485s, including 13,209 in PD-2014 and 155 in PD-2015; 61 cells remain suppressed. January advances the EB-3 India FAD to May 22, 2014 while the DoF remains Jan 15, 2015.",
   },
 };
 
@@ -262,9 +261,18 @@ export const SCENARIOS = {
 };
 
 // Forecast-model history (most recent first)
-// ALL values verified against official travel.state.gov bulletins (Oct 2022 – December 2026)
+// ALL values verified against official travel.state.gov bulletins (Oct 2022 – January 2027)
 // EB-1 India "C" (Current) in Oct–Dec 2022 represented using bulletin month date.
 export const HISTORICAL_BULLETINS: HistoricalBulletinRow[] = [
+  {
+    month: "January 2027",
+    eb1_fad: "2023-06-01",
+    eb1_dof: "2024-07-01",
+    eb2_fad: "2014-03-01",
+    eb2_dof: "2015-01-15",
+    eb3_fad: "2014-05-22",
+    eb3_dof: "2015-01-15",
+  },
   {
     month: "December 2026",
     eb1_fad: "2023-02-01",

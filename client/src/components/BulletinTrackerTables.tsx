@@ -171,7 +171,7 @@ export function TrackerPaceSummary({
         <span className="block text-xs text-slate-500 mt-1">
           Tracker tables now run continuously from Oct 2019 through the latest
           bulletin, including archived FY2020-FY2022 rows. Forecasts, charts,
-          and backtests remain calibrated on the contiguous Oct 2022–December 2026
+          and backtests remain calibrated on the contiguous Oct 2022–January 2027
           series.
         </span>
       </div>
